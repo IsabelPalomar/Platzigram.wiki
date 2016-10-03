@@ -26,3 +26,5 @@ Los temas vistos en la versión 2 son los siguientes:
 * Push notifications con Firebase
 * Glide
 * RxJava
+* Inyección de dependencias
+* Persistencia de datos con Realm
