@@ -2,17 +2,18 @@
 
 La versión 1 de Platzigram fue creada por [Anahi Salgado] (https://twitter.com/anncode) en el curso de [Programación de Android] (https://platzi.com/cursos/android/) de [Platzi] (https://platzi.com/)  :sparkling_heart:
 
-
-En la versión 2 del Curso Avanzado de Android se abordan diferentes temas que te ayudan a entender acerca de como se debe desarrollar una aplicación de android en el mundo real.
-
-Los temas vistos en la versión 2 son los siguientes:
+Antes de iniciar con este nuevo proyecto, te recomiendo que leas el tema de configuración inicial, en donde se explica acerca de como preparar un proyecto android antes de subirlo a cualquier control de versiones ó como actualizarlo en caso de que ya lo tengas y se hayan subido archivos de configuración local que no se necesitan.
 
 ## Configuración inicial ##
 
 * Removiendo los archivos las propiedades y archivos de configuración locales en un proyecto existente.
 * Prepara tu nuevo proyecto para agregarlo a un control de versiones.
 
-##Contenido v2##
+##Contenido Curso Avanzado##
+
+En el Curso Avanzado de Android se abordan diferentes temas que te ayudan a aprender acerca de como se debe desarrollar una aplicación de android en el mundo real, así como librerías y servicios que facilitan el proceso de desarrollo.
+
+Los temas vistos en la versión 2 son los siguientes:
 
 * Acceso al Hardware de Android
 * Firebase
@@ -24,7 +25,7 @@ Los temas vistos en la versión 2 son los siguientes:
 
 * Testing
 * Push notifications con Firebase
-* Glide
 * RxJava
+* Glide
 * Inyección de dependencias
 * Persistencia de datos con Realm
