@@ -1,0 +1,1 @@
+Prepara tu nuevo proyecto para agregarlo a un control de versiones
