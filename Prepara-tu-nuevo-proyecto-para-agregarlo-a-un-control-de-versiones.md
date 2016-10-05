@@ -24,9 +24,55 @@ Para limpiar tu build y reducir la cantidad de archivos generados por Android St
 
 ![Result](https://lh3.googleusercontent.com/htaWAOERtPVzO7Cg_1roAsNOLYMaeYgHMkKtdXlfgenzHhMT7u5VF8wIAsdDfzUYv5-qtG5NDVzGzOMYq8obwMpqQgjf2T1M-eWYFiKv8be7D86JUF6HwtX9znNutOxJ2dJE7aS2GOaAmk7yLsMb9-EwNmsY58El67yuwA_DniYkhl3D4xkaUxZ2rrGrRkqwzVfx4mi3ROOYg9R6zyoCT0lDMxzK7-rhyj903j0aq9PosAYx80-wyXBi-m0uAOTBKuZ1hfkkHRr7Lg6ow980acfQn7hi4gG5gmcbJ7OQOiozH5bULQu991a9yUymx5RzLC4pSBO6e3gUwAAFXu64qAUEcZKReQWEPWS2RLSlfkrDHic18jAZD8rIDRPjl6MWDCv4RMw-u0jXvJ-dgrbM8uIMUr2qfI2SDZqEBZUTjGHGcI3Ok0grmZoG3OtjgBOsvFCrxvBXp-dKaogEC7SUVwob1wAy9f3JgdhkEQCVBjJY-8KPLEX-WamN6bj_rkJYTfTcc9DV6shzZR8MIF5RrVI9wSj7BwyZ_HCoOkXv1wZlgWC759V--s7vV_0cZjFCJK4jhTXbZK7b9XFDZ2t3_rzQ_ecOgLLxpfFNqAyBY8e4c6MBAg=w389-h511-no)
 
-## Agrega un archivo .gitignore
+## Agrega un archivo .gitignore 
 
-Un archivo .gitignore contiene la definicion de los tipos de archivos que seran ignorados por el control de versiones. En nuestros proyectos el archivo .gitignore deberia de estar en la raiz de nuestro proyecto e incluir lo siguiente:
+Un archivo .gitignore contiene la definicion de los tipos de archivos que seran ignorados por el control de versiones. Las nuevas versiones de Android Studio crean un archivo .gitignore automaticamente, en caso de que este archivo no haya sido creado por Android Studio, la recomendacion es que tu lo crees manualmente y asi evitar subir archivos innecesarios a tu control de versiones. En nuestros proyectos el archivo .gitignore deberia de estar en la raiz de nuestro proyecto e incluir lo siguiente:
+
+	*.iml
+	*.idea
+	.gradle
+	/local.properties
+	/.idea/workspace.xml
+	/.idea/libraries
+	.DS_Store
+	/build
+	/captures
+	
+### Si aun no haz iniciado tu repositorio y estas usando git y github sigue los siguientes pasos:
+
+1. Crea un nuevo repositorio
+
+	git init
+
+2. Agrega los archivos que seran incluidos en tu repositorio
+ 
+	git add *
+	
+3. Haz commit
+
+	git commit -m "first commit"
+
+4. Agrega un repositorio remoto (al cual estaras enviando tus cambios locales)
+
+	git remote add origin https://github.com/IsabelPalomar/test.git
+	
+5. Haz push de tus cambios
+
+	git push -u origin master
+
+6.- Listo! Ahora ya tienes tu configuracion de control de versiones correcta y ademas solo subiste los archivos necesarios. 
+
+
+### En el caso de que ya tengas iniciado tu repositorio de git, solo necesitarias realizar lo siguiente:
+
+1.- Agrega el archivo .gitignore a nuestro control de versiones, en la consola escribe lo siguiente:
+
+	git add .gitignore
+	git commit -m "Adding .gitignore file and removing local properties and configurations"
+	
+2.- El siguiente y ultimo paso es hacer [*push*](https://git-scm.com/docs/git-push) de tus cambios a tu repositorio origen:
+	
+	git push origin master
 
 
 
