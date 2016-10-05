@@ -4,10 +4,13 @@ La versión 1 de Platzigram fue creada por [Anahi Salgado] (https://twitter.com/
 
 Antes de iniciar con este nuevo proyecto, te recomiendo que leas el tema de configuración inicial, en donde se explica acerca de como preparar un proyecto android antes de subirlo a cualquier control de versiones ó como actualizarlo en caso de que ya lo tengas y se hayan subido archivos de configuración local que no se necesitan.
 
-## Configuración inicial ##
+## [Configuración inicial](https://github.com/IsabelPalomar/Platzigram/wiki/Configuraci%C3%B3n-inicial)##
 
-* Removiendo los archivos las propiedades y archivos de configuración locales en un proyecto existente.
-* Prepara tu nuevo proyecto para agregarlo a un control de versiones.
+ * [Checkout desde Android Studio](https://github.com/IsabelPalomar/Platzigram/wiki/Checkout-desde-Android-Studio)
+ * [Removiendo los archivos las propiedades y archivos de configuración locales en un proyecto existente.](https://github.com/IsabelPalomar/Platzigram/wiki/Removiendo-los-archivos-las-propiedades-y-archivos-de-configuraci%C3%B3n-locales-en-un-proyecto-existente)
+ * [Prepara tu nuevo proyecto para agregarlo a un control de versiones.](https://github.com/IsabelPalomar/Platzigram/wiki/Prepara-tu-nuevo-proyecto-para-agregarlo-a-un-control-de-versiones)
+
+
 
 ##Contenido Curso Avanzado##
 
