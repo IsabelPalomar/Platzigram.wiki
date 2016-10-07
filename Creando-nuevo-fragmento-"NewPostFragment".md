@@ -57,5 +57,16 @@ Puedes revisar el commit [ca913d0](https://github.com/IsabelPalomar/Platzigram/c
 
 El layout final deberia de verse de esta forma:
 
+![new post layout](https://lh3.googleusercontent.com/IgDYqyZ9sj_QzHqT_DAAZWcwwFvYM6jj35QosUmg24cpy3RMQvdgV27sev78qhcduFZsmhngLV_niQ8OGBAzR_SSpO74P8AeUjdSgnvb7Kj-IeCanrHRNf97vjzLP9as2_cuDwT-WWY2zYqKX4TJ36ws1aM3_31XhQr-gcs9je72K5nztdRvWkJgHd_1HpLODbAI07Qmus05GVEcQxNhaE5KSI35Fn2Wg1yzrTTU8MN7wYkGokZp7p6-xO6sX9wLrzdQzxkcdhVAuKTCIgch4qigvUP10OM0ZilzJntC8r6xImVSyv8ImbiY_VEkNcsVqyvsRGsZdKEaxqTNX9nrGRLFRQYvV_aeayE0ahFjg7MFljdAXitz8obAvAjYhMUBHeqfmebp2wNWFz7B1BuKh2khiHoWUBfJMR07ClTeILUfET3XfCRxNxdJXvGxRg_kH7HUHLqaKFf0rhJVss4LOvs8aP_hmi-N1sZSf4lsayiWGu8PFVWcJx1DDFw6mgBm1KnrdAymlFaoqNGKC6ddHUrHxR-aJ2SEwyFTWFdsCC4CAZojpMmMi2Y5u-HIQ31jiv-NQEqdPz30YZ_1XLmPFqXpZcG-UEQKwJNQUQJx2Rrbyc1Uag=w641-h812-no)
+
 ## Mostrando nuestro nuevo fragmento
+
+Ahora que ya tenemos definido nuestro layout el ultimo paso es mostrarlo
+
+para ello vamos a ir a el layout llamado **fragment_home.xml**, en ese layout tenemos un [FloatingActionButton](https://developer.android.com/reference/android/support/design/widget/FloatingActionButton.html) al que al darle click, va a mandar llamar a nuestro nuevo fragmento(NewPostFragment).
+
+
+
+
+
 
