@@ -11,3 +11,51 @@ Una de las primeras funcionalidades en platzigram que vamos a agregar es la opci
 Listo! Ahora que ya tenemos nuestro nuevo fragmento el siguiente paso es actualizar el layout para que contenga los elementos que necesitamos.
 
 ## Actualizando layout (fragment_new_post.xml)
+
+Para el layout de "New Post" vamos a necesitar crear 2 elementos dentro del FrameLayout:
+
+1. Un [include](https://developer.android.com/training/improving-layouts/reusing-layouts.html) que contenga la llamada al toolbar
+2. Un [LinearLayout](https://developer.android.com/reference/android/widget/LinearLayout.html) que contenga 2 vistas
+ * [ImageView](https://developer.android.com/reference/android/widget/ImageView.html) en donde sera mostrada la foto que vamos a tomar.
+ * [Button](https://developer.android.com/reference/android/widget/Button.html) al cual le vamos a agregar un evento para tomar la foto.
+
+Ademas de eso, vamos a crear un string que contenga el texto que vamos a poner en el boton, recuerda que lo tienes que crear tanto en values-en/strings.xml como en values/strings.xml para que tu aplicacion tenga el texto para ambos idiomas. Puedes asignarle el nombre que tu quieras, pero recuerda que debe ser lo mas descriptivo posible.
+
+	<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+		xmlns:tools="http://schemas.android.com/tools"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		tools:context="com.platzi.platzigram.view.fragment.NewPostFragment">
+
+		<include layout="@layout/actionbar_toolbar"/>
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:orientation="vertical">
+
+			<ImageView
+				android:id="@+id/ivPicture"
+				android:layout_width="match_parent"
+				android:layout_height="0dp"
+				android:layout_weight="9"
+				android:scaleType="centerCrop"
+				android:background="@color/backgroundtext_card"/>
+
+			<Button
+				android:id="@+id/btnTakePicture"
+				android:layout_width="match_parent"
+				android:layout_height="0dp"
+				android:text="@string/new_post_take_picture"
+				android:layout_weight="1"/>
+
+		</LinearLayout>
+
+	</FrameLayout>
+
+Puedes revisar el commit [ca913d0](https://github.com/IsabelPalomar/Platzigram/commit/ca913d0778007c349497a390719843cae192b447) si tienes alguna duda de cualquiera de los elementos a crear en este paso.
+
+El layout final deberia de verse de esta forma:
+
+## Mostrando nuestro nuevo fragmento
+
