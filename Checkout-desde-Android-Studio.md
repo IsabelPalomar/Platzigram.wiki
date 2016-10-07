@@ -25,5 +25,13 @@ Despues de realizar estos pasos, Android Studio clona tu proyecto en la ubicaci√
 
 ## Troubleshooting
 
-En ocasiones, cua
+En ocasiones cuando estas haciendo checkout del proyecto por primera vez desde Android Studio en Windows y no tienes el archivo local.properties en tu repositorio remoto, Android Studio muestra el siguiente error:
+
+![SDK Location not found](https://lh3.googleusercontent.com/6Fc0D0Yo0jQOIgKoNDue7zzWjT6Y8Sz_CgF7ctFEdAH1XOihtnZX9UBpycmND3iQwkgIehnybAbW9CETAbH8A6nFojtMLO09Pih1ixWIbgUVEONnYrjxGvcGCJG9I6U7sf8jUvOiRMO_xrgLj68VAGsZcqxv5D9g7OIHaAqMuFERd0hhUnUbukP60KXHp-6-nF3-JCHN2GDKtSVZlkKe8430fRWTPuTAyu20RBGoj0Ien7o5ZnxIlAwG-N6AtHN-6marwVFlq8oclzpA_ZMJ8f8JVakg7j9YuCBwoGHZRQaNjFmlHmVzOAGWghGwzULkae5kMoijEuWva9_YKIMZZI0iac98y_BZIJlefASWziGYECgIk9CfINOweTjpe1-XV0xjoAMNvIVDw3O7zixUyGo5JUZJZZ8lHa_NgcJzLISNCKT462vZugO-hua6ij0ItIJCGwbzTcMGp6xjMxDJQsN2YpVr0lHWMQF_cTxqtWRsygoSWH0Uv8kMbeTtKKz8OaM07OrF_7xRiCcW76vbwhDs287b_oMfSQudBTKFURZOYwzSOzP625P_Lz78mm64x8rg2ZTsRt_a1PPA-aoBT2jaoGDNrUOFB0pbCHzbf3RwY3-D6g=w1127-h232-no)
+
+Si te salio este error, consulta este link que contiene la informacion de como resolverlo:
+
+* [SDK Location not found](https://github.com/IsabelPalomar/Platzigram/wiki/SDK-Location-not-found)
+
+
 
