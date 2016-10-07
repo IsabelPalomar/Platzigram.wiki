@@ -1,7 +1,12 @@
 Android provee clases que nos permiten hacer uso del hardware de android en nuestras aplicaciones, como por ejemplo la camara y algunos sensores.
 
-Debemos de terner en cuenta que no todos los dispositivos Android son compatibles con todas las características de hardware, por lo que debemos de especificar en nuestro archivo .Manifest si nuestra aplicación real *<uses-feature>* elemento manifiesto.
+Debemos de tener en cuenta que no todos los dispositivos Android son compatibles con todas las características de hardware, por lo que debemos de especificar en nuestro archivo *AndroidManifest.xml* si nuestra aplicación realmente necesita de esta caracteristica utilizando < uses-feature >.
  
-aplicació
+Una de las funcionalidades que necesitamos en Platzigram es tomar fotos, para ello vamos a hacer uso de la API de camara que tenemos disponible en Android. Para crear esta nueva funcionalidad sigue las siguientes guias:
 
-Provides support for hardware features, such as the camera and other sensors. Be aware that not all Android-powered devices support all hardware features, so you should declare hardware that your application requires using the <uses-feature> manifest element.
+* [Creando nuevo fragmento](https://github.com/IsabelPalomar/Platzigram/wiki/Creando-nuevo-fragmento)
+* [Manejo de la camara](https://github.com/IsabelPalomar/Platzigram/wiki/Manejo-de-la-camara)
+* [Aplicando mejoras en nuestra funcionalidad de "Nuevo Post"](https://github.com/IsabelPalomar/Platzigram/wiki/Aplicando-mejoras-en-nuestra-funcionalidad-de-Nuevo-Post)
+
+
+
