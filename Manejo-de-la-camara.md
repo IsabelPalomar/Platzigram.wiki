@@ -194,6 +194,12 @@ Para poder almacenar la imagen en tamaño original lo que tenemos que hacer es c
             }
         }
 
+El resultado de esta práctica es lo siguiente:
+
+![Take Picture](https://media.giphy.com/media/26ufkaLIFlZQC3fhu/giphy.gif)
+
+Ahora con Platzigram podemos tomar fotos y almacenarlas correctamente en el dispositivo, el siguiente paso es guardar la imagen no solamente localmente, si no en algún servidor para que otros usuarios de la aplicación también puedan verla, para ello vamos a aprender como utilizar [Firebase](https://firebase.google.com/) en el siguiente tema.
+
 
 
 
