@@ -12,7 +12,7 @@ Listo! Ahora que ya tenemos nuestro nuevo fragmento el siguiente paso es actuali
 
 ## Actualizando layout (fragment_new_post.xml)
 
-Para el layout de "New Post" vamos a necesitar crear 2 elementos dentro del FrameLayout:
+Para el layout de "New Post" vamos a necesitar crear 2 elementos dentro de un CoordinatorLayout:
 
 1. Un [include](https://developer.android.com/training/improving-layouts/reusing-layouts.html) que contenga la llamada al toolbar
 2. Un [LinearLayout](https://developer.android.com/reference/android/widget/LinearLayout.html) que contenga 2 vistas
@@ -21,10 +21,11 @@ Para el layout de "New Post" vamos a necesitar crear 2 elementos dentro del Fram
 
 Ademas de eso, vamos a crear un string que contenga el texto que vamos a poner en el boton, recuerda que lo tienes que crear tanto en values-en/strings.xml como en values/strings.xml para que tu aplicacion tenga el texto para ambos idiomas. Puedes asignarle el nombre que tu quieras, pero recuerda que debe ser lo mas descriptivo posible.
 
-	<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	<android.support.design.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
 		xmlns:tools="http://schemas.android.com/tools"
 		android:layout_width="match_parent"
 		android:layout_height="match_parent"
+		android:fitsSystemWindows="true"
 		tools:context="com.platzi.platzigram.view.fragment.NewPostFragment">
 
 		<include layout="@layout/actionbar_toolbar"/>
@@ -51,7 +52,7 @@ Ademas de eso, vamos a crear un string que contenga el texto que vamos a poner e
 
 		</LinearLayout>
 
-	</FrameLayout>
+	</android.support.design.widget.CoordinatorLayout>
 
 Puedes revisar el commit [ca913d0](https://github.com/IsabelPalomar/Platzigram/commit/ca913d0778007c349497a390719843cae192b447) si tienes alguna duda de cualquiera de los elementos a crear en este paso.
 
@@ -61,12 +62,37 @@ El layout final deberia de verse de esta forma:
 
 ## Mostrando nuestro nuevo fragmento
 
-Ahora que ya tenemos definido nuestro layout el ultimo paso es mostrarlo
+Ahora que ya tenemos definido nuestro layout el ultimo paso es mostrarlo:
 
-para ello vamos a ir a el layout llamado **fragment_home.xml**, en ese layout tenemos un [FloatingActionButton](https://developer.android.com/reference/android/support/design/widget/FloatingActionButton.html) al que al darle click, va a mandar llamar a nuestro nuevo fragmento(NewPostFragment).
+1. Vamos a ir a el layout llamado **fragment_home.xml**, en ese layout tenemos un [FloatingActionButton](https://developer.android.com/reference/android/support/design/widget/FloatingActionButton.html), lo primero que necesitamos hacer es obtener el id de este elemento.
 
+2. Una vez que ya tenemos el nombre del [FloatingActionButton](https://developer.android.com/reference/android/support/design/widget/FloatingActionButton.html) vamos a ir a nuestro fragmento llamado HomeFragment y vamos a obtener la referencia a este en el método *onCreateView*
 
+        FloatingActionButton fab = (FloatingActionButton) view.findViewById(R.id.fab);
 
+3. El siguiente paso es agregar un evento de tipo [OnClickListener](https://developer.android.com/reference/android/view/View.OnClickListener.html) que se va a ejecutar cuando le demos click al [FloatingActionButton](https://developer.android.com/reference/android/support/design/widget/FloatingActionButton.html)
 
+        fab.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                //Add logic here
+            }
+        });
+
+4. Por último, para mostrar el fragmento creamos una variable que haga referencia a **NewPostFragment** y remplazamos el valor de **HomeFragment** por el de **NewPostFragment**
+
+        fab.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                NewPostFragment newPostFragment = new NewPostFragment();
+                getActivity().getSupportFragmentManager().beginTransaction().replace(R.id.container, newPostFragment)
+                        .setTransition(FragmentTransaction.TRANSIT_FRAGMENT_FADE)
+                        .addToBackStack(null).commit();
+            }
+        });
+
+El resultado es el siguiente:
+
+![random](https://media.giphy.com/media/aQ05ixX14FD9u/giphy.gif)
 
 
