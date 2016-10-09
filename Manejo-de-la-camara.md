@@ -102,6 +102,99 @@ Ahora si pruebas de nuevo Platzigram, ésta además de abrir la aplicación de c
 
 ## Obtener la imagen en tamaño original
 
+Para poder almacenar la imagen en tamaño original lo que tenemos que hacer es crear un archivo en donde la imagen será almacenada en el dispositivo. Este proceso es un poco más complejo, pero nos permitirá mostrarle una imagen de mejor calidad al usuario y posteriormente poder almacenarla en alguna base de datos, por ejemplo. Los pasos para realizar esto son los siguientes:
+
+1. Agrega el permiso de escritura de archivos en el archivo **AndroidManifest.xml**, en caso de que no lo hayas agregado antes:
+
+           <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+2. Crea un método que se encargue de crear un archivo temporal en el cual será almacenada la imagen que nos regresa el Intent: 
+
+        String mCurrentPhotoPath;
+    
+        private File createImageFile() throws IOException {
+    
+            // Crea una nombre para el archivo de imagen en base a la fecha actual
+            String timeStamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+            String imageFileName = "JPEG_" + timeStamp + "_";
+            File storageDir = getActivity().getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+            File image = File.createTempFile(
+                    imageFileName,  /* prefix */
+                    ".jpg",         /* suffix */
+                    storageDir      /* directorio en el que será almacenado*/
+            );
+    
+            //Guarda un archivo: Vamos a utilizar este path cuando necesitemos guardar nuestro archivo
+            mCurrentPhotoPath = "file:" + image.getAbsolutePath();
+            return image;
+        }
+
+3. En este paso vamos a actualizar nuestro método *takePicture()*, ya que ahora tenemos que mandar llamar a nuestro método *createImageFile* para crear el archivo y agregarlo a un extra antes de abrir la cámara:
+
+        private void takePicture() {
+            Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+            if(takePictureIntent.resolveActivity(getActivity().getPackageManager()) != null){
+    
+                // Crea el Archivo en donde se guardará la imagen
+                File photoFile = null;
+                try {
+                    photoFile = createImageFile();
+                } catch (IOException ex) {
+                    Log.d(TAG, getString(R.string.new_post_error_create_file));
+                }
+                // Continua solamente si el archivo fue creado exitosamente
+                if (photoFile != null) {
+                    Uri photoURI = FileProvider.getUriForFile(getActivity(),
+                            "com.platzi.platzigram",
+                            photoFile);
+                    takePictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoURI);
+                    startActivityForResult(takePictureIntent, REQUEST_IMAGE_CAPTURE);
+                }
+    
+            }
+        }
+
+4. Debido a que estamos usando el método [getUriForFile](https://developer.android.com/reference/android/support/v4/content/FileProvider.html#getUriForFile(android.content.Context, java.lang.String, java.io.File)) de FileProvider, tenemos que configurar un FileProvider en nuestro manifest. Previamente podíamos poner el URI utilizando <code> file:// </code> pero con las versiones apartir de Android N esto nos regresaría una excepción de seguridad de tipo [FileUriExposedException](https://developer.android.com/reference/android/os/FileUriExposedException.html). FileProvider nos permite tener una forma genérica para almacenar archivos:
+
+            <provider
+                    android:name="android.support.v4.content.FileProvider"
+                   android:authorities="com.platzi.platzigram"
+                    android:exported="false"
+                    android:grantUriPermissions="true">
+                    <meta-data
+                        android:name="android.support.FILE_PROVIDER_PATHS"
+                        android:resource="@xml/file_paths"></meta-data>
+            </provider>
+
+    Además de la definición de nuestro provider en el manifest tenemos que crear un archivo llamado file_paths sobre resources > xml, este archivo solo tiene la definición de en donde seran almacenadas las imágenes de nuestra aplicación: 
+
+        <?xml version="1.0" encoding="utf-8"?>
+        <paths xmlns:android="http://schemas.android.com/apk/res/android">
+           <external-path name="Platzi" path="Android/data/com.platzi.platzigram/files/Pictures" />
+        </paths>
+
+5. Agregar el archivo a la Galeria de Imágenes, para ello vamos a crear un método que se mande llamar el media scanner de Android, este se encargará de agregar nuestra nueva imagen a la Galeria. Una vez agregado, el archivo se encontrará en la galería de imágenes y podrá ser utilizado por otras aplicaciones:
+
+        private void addPictureToGallery() {
+            Intent mediaScanIntent = new Intent(Intent.ACTION_MEDIA_SCANNER_SCAN_FILE);
+            File f = new File(mCurrentPhotoPath);
+            Uri contentUri = Uri.fromFile(f);
+            mediaScanIntent.setData(contentUri);
+            getActivity().sendBroadcast(mediaScanIntent);
+        }
+
+6. El último paso es actualizar nuestro método *onActivityResult*, ahora que ya tenemos el path de nuestra nueva imagen no es necesario obtenerla desde el resultado, ahora vamos a utilizar Picasso para mostrarla solamente y además vamos a agregar un [Toast](https://developer.android.com/reference/android/widget/Toast.html) para mostrar el de la imagen al final del proceso:
+
+        @Override
+        public void onActivityResult(int requestCode, int resultCode, Intent data) {
+            if (requestCode == REQUEST_IMAGE_CAPTURE && resultCode == RESULT_OK) {
+                Picasso.with(getActivity()).load(mCurrentPhotoPath).into(ivPicture);
+                addPictureToGallery();
+                Toast.makeText(getActivity(), mCurrentPhotoPath, Toast.LENGTH_LONG).show();
+            }
+        }
+
+
 
 
 
