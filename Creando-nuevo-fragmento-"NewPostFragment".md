@@ -93,6 +93,6 @@ Ahora que ya tenemos definido nuestro layout el ultimo paso es mostrarlo:
 
 El resultado es el siguiente:
 
-![random](https://media.giphy.com/media/aQ05ixX14FD9u/giphy.gif)
+![New post Platzigram](https://media.giphy.com/media/3o6ZsZ1UdP6mP08SOI/giphy.gif)
 
 
