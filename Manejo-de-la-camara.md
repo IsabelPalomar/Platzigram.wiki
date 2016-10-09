@@ -18,7 +18,59 @@ En este caso, estamos definiendo en <code>android:required="false"</code> que el
 
            <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 
+## Tomando una foto
+
+En nuestro layout (fragment_new_post.xml), tenemos 2 vistas que vamos a estar utilizando: un *ImageView* y un *Button*, lo primero que vamos a hacer es agregar el [OnClickListener](https://developer.android.com/reference/android/view/View.OnClickListener.html) al botón para posteriormente crear un [Intent](https://developer.android.com/reference/android/content/Intent.html) para hacer uso de la cámara y finalmente agregar el [Bitmap](https://developer.android.com/reference/android/graphics/Bitmap.html) resultante a nuestro *ImageView*:
+
+1. Por default el fragmento solo infla el contenedor principal con el layout de nuestro fragmento, como además de eso vamos a realizar otras acciones dentro de nuestro fragmento vamos a crear una variable de tipo [View](https://developer.android.com/reference/android/view/View.html) y regresarla al final de nuestro método **onCreateView**:
+
+        @Override
+        public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+            // Inflate the layout for this fragment
+            View view =  inflater.inflate(R.layout.fragment_new_post, container, false);
+            return view;
+        }
+
+2. Obtén la referencia del botón y agrégale el [OnClickListener](https://developer.android.com/reference/android/view/View.OnClickListener.html), dentro del listener y crea un nuevo método llamado <code>takePicture()</code> el cual tendrá la lógica para hacer uso de la cámara.
+
+        @Override
+        public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                                 Bundle savedInstanceState) {
+            // Inflate the layout for this fragment
+            View view =  inflater.inflate(R.layout.fragment_new_post, container, false);
+    
+            Button btnTakePicture =  (Button) view.findViewById(R.id.btnTakePicture);
+    
+            btnTakePicture.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    takePicture();
+                }
+            });
+    
+            return view;
+        }
+    
+        private void takePicture() {
+        }
+
+3. Creamos una variable que vamos a enviar en nuestro Intent, creamos el Intent de tipo [“MediaStore.ACTION_IMAGE_CAPTURE”](https://developer.android.com/reference/android/provider/MediaStore.html#ACTION_IMAGE_CAPTURE) e iniciamos  [startActivityForResult] (https://developer.android.com/reference/android/app/Activity.html#startActivityForResult(android.content.Intent, int))
+
+        private void takePicture() {
+            Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+            if(takePictureIntent.resolveActivity(getActivity().getPackageManager()) != null){
+                startActivityForResult(takePictureIntent, REQUEST_IMAGE_CAPTURE);
+            }
+        }
+
+[startActivityForResult] (https://developer.android.com/reference/android/app/Activity.html#startActivityForResult(android.content.Intent, int)) es método que nos inicia una actividad que siempre nos va a regresar un resultado en el método **onActivityResult**, en nuestro caso, si el resultado es exitoso nos va a regresar nuestra imagen que tomamos con la cámara. 
+
+Si probamos la aplicación en este punto al dar click en el botón, este va a abrir la aplicación de cámara de nuestro dispositivo.
+
 ## Obtener el thumbnail 
+
+Para poder obtener el thumbnail de la foto que tomamos y mostrarlo en nuestro ImageView, lo que tenemos 
 
 ## Obtener la imagen en tamaño original
 
