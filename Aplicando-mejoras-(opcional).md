@@ -1,1 +1,0 @@
-Aplicando mejoras en nuestra funcionalidad de "Nuevo Post"
