@@ -6,7 +6,7 @@ Una de las funcionalidades que necesitamos en Platzigram es tomar fotos, para el
 
 * [Creando nuevo fragmento](https://github.com/IsabelPalomar/Platzigram/wiki/Creando-nuevo-fragmento-%22NewPostFragment%22)
 * [Manejo de la camara](https://github.com/IsabelPalomar/Platzigram/wiki/Manejo-de-la-camara)
-* [Aplicando mejoras en nuestra funcionalidad de "Nuevo Post"](https://github.com/IsabelPalomar/Platzigram/wiki/Aplicando-mejoras-en-nuestra-funcionalidad-de-Nuevo-Post)
+* [Aplicando mejoras parte 1 (opcional)](https://github.com/IsabelPalomar/Platzigram/wiki/Aplicando-mejoras-parte-1-(opcional))
 
 
 
