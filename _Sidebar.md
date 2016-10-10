@@ -3,7 +3,7 @@
  * [Removiendo los archivos las propiedades y archivos de configuración locales en un proyecto existente.](https://github.com/IsabelPalomar/Platzigram/wiki/Removiendo-los-archivos-las-propiedades-y-archivos-de-configuraci%C3%B3n-locales-en-un-proyecto-existente)
  * [Prepara tu nuevo proyecto para agregarlo a un control de versiones.](https://github.com/IsabelPalomar/Platzigram/wiki/Prepara-tu-nuevo-proyecto-para-agregarlo-a-un-control-de-versiones)
 
-* Contenido Curso Avanzado
+* [Contenido Curso Avanzado](https://github.com/IsabelPalomar/Platzigram/wiki/Contenido-Curso-Avanzado)
  
  * [Acceso al Hardware de Android](https://github.com/IsabelPalomar/Platzigram/wiki/Acceso-al-Hardware-de-Android)
      * [Creando nuevo fragmento "NewPostFragment"](https://github.com/IsabelPalomar/Platzigram/wiki/Creando-nuevo-fragmento-%22NewPostFragment%22)
