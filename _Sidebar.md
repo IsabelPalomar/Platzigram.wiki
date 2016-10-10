@@ -5,10 +5,10 @@
 
 * Contenido Curso Avanzado
  
- * Acceso al Hardware de Android
-     * Creando nuevo fragmento 
-     * Manejo de la camara
-     * Aplicando mejoras
+ * [Acceso al Hardware de Android](https://github.com/IsabelPalomar/Platzigram/wiki/Acceso-al-Hardware-de-Android)
+     * [Creando nuevo fragmento "NewPostFragment"](https://github.com/IsabelPalomar/Platzigram/wiki/Creando-nuevo-fragmento-%22NewPostFragment%22)
+     * [Manejo de la camara](https://github.com/IsabelPalomar/Platzigram/wiki/Manejo-de-la-camara)
+     * [Aplicando mejoras parte 1 (toolbar)](https://github.com/IsabelPalomar/Platzigram/wiki/Aplicando-mejoras-parte-1-(toolbar))
  * Firebase
      * Configurando Firebase para usarlo en nuestra aplicacion
      * Autenticación con E-mail
