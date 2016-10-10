@@ -43,3 +43,8 @@
  * RxJava
  * Inyección de dependencias
  * Persistencia de datos con Realm
+
+
+* Troubleshooting
+
+  * [SDK Location not found](https://github.com/IsabelPalomar/Platzigram/wiki/SDK-Location-not-found)
