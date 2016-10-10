@@ -1,4 +1,4 @@
-Para iniciar a usar Firebase en nuestra aplicacion lo primero que tenemos que hacer es ir a []https://firebase.google.com/(https://firebase.google.com/) e iniciar sesion utlizando tu cuenta de Google.
+Para iniciar a usar Firebase en nuestra aplicacion lo primero que tenemos que hacer es ir a [https://firebase.google.com/](https://firebase.google.com/) e iniciar sesion utlizando tu cuenta de Google.
 
 ## Creando un proyecto en Firebase
 
