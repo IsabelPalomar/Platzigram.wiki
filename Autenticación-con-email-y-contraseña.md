@@ -30,11 +30,37 @@ En este layout **activity_create_account.xml** tenemos 5 [TextInputLayout](https
 
 1. Crea una variable de tipo FirebaseAuth en la clase de **CreateAccountActivity** y obtén la instancia de FirebaseAuth en el método onCreate:
 
-        private FirebaseAuth mAuth;
+        private FirebaseAuth firebaseAuth;
         // ...
-        mAuth = FirebaseAuth.getInstance();
+        firebaseAuth= FirebaseAuth.getInstance();
 
-2. 
+
+2.- Por ahora el boton de nuestro layout aun no realiza ninguna accion asi que lo siguiente es obtener el valor del boton y agregarle un [OnClickListener](https://developer.android.com/reference/android/view/View.OnClickListener.html):
+
+        Button btnCreateAccount = (Button) findViewById(R.id.joinUs);
+        btnCreateAccount.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+               //Logica para validar crear el usuario
+            }
+        });
+
+
+3. Crea las validaciones necesarias para tu aplicacion, en Platzigram necesitamos asegurarnos de que el usuario no introduzca valores en blanco y que ademas la contraseña y su confirmacion sean iguales, de lo contrario le mostraremos al usuario los errores en nuestros [TextInputLayout](https://developer.android.com/reference/android/support/design/widget/TextInputLayout.html) correspondientes:
+
+
+
+Cuando un usuario nuevo inicia sesión usando el formulario de inicio de sesión de tu app, completa los nuevos pasos de validación de cuenta que tu app requiere, como la verificación de que la contraseña de la cuenta nueva se escribió correctamente y cumple con tus requisitos de complejidad.
+
+
+4. 
+
+## Autenticación de usuarios utilizando email y contraseña
+
+
+
+2. Crea un AuthStateListener de Firebase, este se encargara de responder a cualquier cambio de estado en el inicio de sesion del usuario (este listener lo vamos a nec)
+
 Configura unAuthStateListener que responda a los cambios en el estado de inicio de sesión del usuario:
 
 		private FirebaseAuth.AuthStateListener mAuthListener;
@@ -74,10 +100,3 @@ Configura unAuthStateListener que responda a los cambios en el estado de inicio 
 				mAuth.removeAuthStateListener(mAuthListener);
 			}
 		}
-3. 
-
-4. 
-
-## Autenticación de usuarios utilizando email y contraseña
-
-
